@@ -9,393 +9,248 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gilda+Display&family=Allura&family=Commissioner:wght@300;400;500;600;700&display=swap">
 <style>
-/* Imelda's Kitchen Papabi (Nov 29 2026). See brief.md. Taken from their shopfront and printed menu: forest green, gold script, cream paper, kente border, gold slats inside. */
-:root { --green: #0e3a28; --green2: #134a34; --gold: #c9a14a; --gold-l: #e7cd88; --cream: #f6efe1; --paper: #fbf7ee; --ink: #1d2a22; --mute: #5f6b61; --red: #b3321f;
+/* Imelda's Kitchen Papabi v2 (Nov 29 2026). Skeleton: the page IS their printed menu card on a green table. No nav bar, tap-to-add basket, one big quote, visit info in the footer. See ../SIMILARITY.md */
+:root { --green: #0e3a28; --green2: #145037; --gold: #c9a14a; --gold-l: #e7cd88; --paper: #fbf6ea; --ink: #1d2a22; --mute: #5f6b61; --red: #b3321f;
   --disp: "Gilda Display", Georgia, serif; --script: "Allura", cursive; --body: "Commissioner", system-ui, sans-serif;
   --kente: repeating-linear-gradient(90deg, #0e3a28 0 22px, #d9a521 22px 30px, #0e3a28 30px 38px, #b3321f 38px 60px, #d9a521 60px 70px, #1a1a1a 70px 78px, #d9a521 78px 86px, #2f7a3e 86px 108px, #d9a521 108px 116px, #b3321f 116px 124px); }
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; }
-body { margin: 0; background: var(--cream); color: var(--ink); font: 400 17px/1.7 var(--body); overflow-x: clip;
-  background-image: repeating-linear-gradient(0deg, rgba(14,58,40,.022) 0 1px, transparent 1px 3px), repeating-linear-gradient(90deg, rgba(14,58,40,.02) 0 1px, transparent 1px 4px); }
+body { margin: 0; color: var(--ink); font: 400 17px/1.65 var(--body); overflow-x: clip;
+  background: var(--green) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='90' height='90'%3E%3Cpath d='M0 45h90M45 0v90' stroke='%23c9a14a' stroke-opacity='.06'/%3E%3Ccircle cx='45' cy='45' r='3' fill='%23c9a14a' fill-opacity='.09'/%3E%3C/svg%3E"); }
 a { color: inherit; }
 img { display: block; max-width: 100%; }
-.wrap { width: min(1160px, 100% - 40px); margin-inline: auto; }
-.scr { font-family: var(--script); font-weight: 400; color: var(--gold); line-height: 1; }
-h2 { font-family: var(--disp); font-weight: 400; font-size: clamp(38px, 5vw, 60px); line-height: 1.05; margin: 0 0 14px; color: var(--green); }
-.eyebrow { font: 600 12.5px/1 var(--body); letter-spacing: .22em; text-transform: uppercase; color: var(--gold); margin: 0 0 12px; }
-.kente { height: 14px; background: var(--kente); }
-.btn { display: inline-flex; align-items: center; gap: 10px; padding: 15px 26px; border-radius: 6px; font: 600 15.5px/1 var(--body); text-decoration: none; border: 1.5px solid transparent; cursor: pointer; letter-spacing: .02em; transition: transform .15s; }
-.btn:hover { transform: translateY(-2px); }
-.btn-green { background: var(--green); color: var(--gold-l); }
-.btn-gold { background: var(--gold); color: #1c1608; }
-.btn-ghost { border-color: var(--green); color: var(--green); }
-.btn svg { width: 18px; height: 18px; }
+.scr { font-family: var(--script); font-weight: 400; line-height: 1; }
 
-/* header: green shop sign */
-.top { position: sticky; top: 0; z-index: 30; background: var(--green); color: var(--cream); box-shadow: 0 1px 0 rgba(201,161,74,.4); }
-.top .wrap { display: flex; align-items: center; justify-content: space-between; height: 74px; gap: 18px; }
-.logo { text-decoration: none; display: flex; flex-direction: column; line-height: 1; }
-.logo .scr { font-size: 36px; color: var(--gold-l); }
-.logo small { font: 600 10.5px/1 var(--body); letter-spacing: .3em; text-transform: uppercase; color: #cfd8c9; margin-top: 3px; padding-left: 4px; }
-.nav { display: flex; align-items: center; gap: 28px; }
-.nav a { text-decoration: none; font-size: 15px; font-weight: 500; color: #e9eee3; }
-.nav a:hover { color: var(--gold-l); }
-.nav .btn { padding: 11px 18px; }
-.burger { display: none; width: 46px; height: 42px; border-radius: 8px; border: 1px solid rgba(231,205,136,.5); background: none; color: var(--gold-l); font-size: 22px; cursor: pointer; }
+/* sign at the top: centred, like the shop sign */
+.sign { text-align: center; padding: 40px 20px 0; color: var(--gold-l); }
+.sign .scr { font-size: clamp(54px, 8vw, 92px); display: block; }
+.sign small { display: block; font: 600 12px/1 var(--body); letter-spacing: .42em; text-transform: uppercase; color: #cfd9cb; margin-top: 8px; }
+.sign p { margin: 22px auto 0; max-width: 560px; color: #d4ddd0; font-size: 17px; }
+.sign .open { display: inline-block; margin-top: 16px; font-size: 14px; color: var(--gold-l); border-top: 1px solid rgba(231,205,136,.4); border-bottom: 1px solid rgba(231,205,136,.4); padding: 6px 2px; letter-spacing: .04em; }
 
-/* hero */
-.hero { padding: 64px 0 76px; position: relative; overflow: hidden; }
-.hero::after { content: ""; position: absolute; right: -120px; top: -120px; width: 520px; height: 520px; border-radius: 50%; border: 1px solid rgba(201,161,74,.35); box-shadow: 0 0 0 40px rgba(201,161,74,.05), 0 0 0 41px rgba(201,161,74,.25); pointer-events: none; }
-.hero .wrap { display: grid; grid-template-columns: 1fr 1.08fr; gap: 56px; align-items: center; }
-.hero .scr { font-size: clamp(46px, 5vw, 64px); display: block; margin-bottom: 4px; }
-.hero h1 { font-family: var(--disp); font-weight: 400; font-size: clamp(44px, 5.6vw, 74px); line-height: 1.02; margin: 0; color: var(--green); }
-.hero p.lead { font-size: 18.5px; color: #3b4a40; max-width: 470px; margin: 20px 0 30px; }
-.hero .cta { display: flex; gap: 12px; flex-wrap: wrap; }
-.status { display: inline-flex; align-items: center; gap: 10px; margin-top: 26px; font-size: 15px; font-weight: 500; color: var(--green); background: #efe5cf; border: 1px solid #e0d1ad; padding: 8px 14px; border-radius: 999px; }
-.status i { width: 9px; height: 9px; border-radius: 50%; background: #9aa39a; }
-.status.open i { background: #2f9a52; box-shadow: 0 0 0 4px rgba(47,154,82,.2); }
-.shop { position: relative; }
-.shop img { width: 100%; aspect-ratio: 4/3.4; object-fit: cover; border-radius: 240px 240px 8px 8px; border: 10px solid var(--paper); box-shadow: 0 0 0 1px #e0d1ad, 0 30px 60px rgba(14,58,40,.22); }
-.shop .new { position: absolute; left: -22px; bottom: 34px; background: var(--green); color: var(--cream); padding: 16px 20px; border-radius: 6px; box-shadow: 0 16px 30px rgba(0,0,0,.2); max-width: 230px; }
-.shop .new .scr { font-size: 34px; color: var(--gold-l); }
-.shop .new p { margin: 2px 0 0; font-size: 14px; color: #d9e1d4; line-height: 1.45; }
+/* the menu card */
+.card { width: min(980px, 100% - 28px); margin: 34px auto 0; background: var(--paper); border-radius: 4px; box-shadow: 0 40px 80px rgba(0,0,0,.4); position: relative;
+  background-image: radial-gradient(rgba(14,58,40,.05) 1px, transparent 1.3px); background-size: 12px 12px; }
+.card::before, .card::after { content: ""; display: block; height: 12px; background: var(--kente); }
+.inner { padding: clamp(24px, 4.5vw, 58px); }
+.chead { text-align: center; margin-bottom: 30px; }
+.chead .scr { font-size: clamp(56px, 7vw, 84px); color: var(--gold); }
+.chead p { margin: 4px 0 0; font: 600 12px/1 var(--body); letter-spacing: .38em; text-transform: uppercase; color: var(--green); }
+.sec { margin-top: 34px; }
+.sec h2 { font-family: var(--disp); font-weight: 400; font-size: 34px; color: var(--green); margin: 0 0 4px; display: flex; align-items: center; gap: 16px; }
+.sec h2::after { content: ""; flex: 1; height: 1px; background: linear-gradient(90deg, var(--gold), transparent); }
+.cols { columns: 2; column-gap: 56px; }
+.it { break-inside: avoid; padding: 13px 0; display: grid; grid-template-columns: 1fr auto; gap: 4px 14px; align-items: baseline; border-bottom: 1px dotted #d8c9a6; }
+.it b { font-family: var(--disp); font-weight: 400; font-size: 21px; color: var(--green); }
+.it .pr { font-weight: 700; }
+.it p { margin: 0; grid-column: 1; font-size: 14.5px; color: var(--mute); line-height: 1.5; }
+.add { grid-column: 2; grid-row: 1 / span 2; align-self: center; width: 38px; height: 38px; border-radius: 50%; border: 1.5px solid var(--green); background: none; color: var(--green); font: 600 22px/1 var(--body); cursor: pointer; display: grid; place-items: center; }
+.it.has { grid-template-columns: 1fr auto auto; }
+.it.has .pr { grid-column: 2; }
+.it.has .add { grid-column: 3; }
+.add.on { background: var(--green); color: var(--gold-l); }
+.add .q { font-size: 15px; }
+/* Saturday special sits inside the card like a stamped insert */
+.special { margin: 40px 0 6px; display: grid; grid-template-columns: 220px 1fr; gap: 24px; align-items: center; border: 2px dashed var(--gold); padding: 18px; border-radius: 4px; background: #fff9ec; transform: rotate(-.6deg); }
+.special img { width: 220px; height: 150px; object-fit: cover; border-radius: 3px; }
+.special .scr { font-size: 40px; color: var(--red); }
+.special h3 { font-family: var(--disp); font-weight: 400; font-size: 30px; color: var(--green); margin: 2px 0 6px; line-height: 1.1; }
+.special p { margin: 0; font-size: 15px; color: var(--mute); }
+.cnote { text-align: center; font-family: var(--script); font-size: 34px; color: var(--gold); margin: 34px 0 0; }
 
-/* saturday special: the one big feature */
-.sat { background: var(--green); color: var(--cream); position: relative; overflow: hidden;
-  background-image: radial-gradient(circle at 12% 20%, rgba(201,161,74,.18), transparent 40%), repeating-linear-gradient(45deg, rgba(255,255,255,.025) 0 2px, transparent 2px 14px); }
-.sat .wrap { display: grid; grid-template-columns: 1.15fr 1fr; gap: 0; align-items: stretch; }
-.sat .pic { min-height: 380px; background: center/cover no-repeat url("img/saturday-dish.webp"); clip-path: polygon(0 0, 100% 0, 88% 100%, 0 100%); }
-.sat .in { padding: 56px 0 56px 40px; display: flex; flex-direction: column; justify-content: center; }
-.sat .in .scr { font-size: 52px; color: var(--gold-l); }
-.sat h2 { color: #fff; font-size: clamp(40px, 4.6vw, 58px); margin-top: 6px; }
-.sat p { color: #d5ddd0; margin: 0 0 24px; max-width: 420px; }
+/* plates: a horizontal roll */
+.roll { margin: 70px 0 0; }
+.roll h2 { text-align: center; color: var(--gold-l); font-family: var(--disp); font-weight: 400; font-size: clamp(32px, 4vw, 46px); margin: 0 0 22px; }
+.track { display: flex; gap: 14px; overflow-x: auto; padding: 0 max(20px, calc((100vw - 1160px) / 2)) 16px; scroll-snap-type: x mandatory; scrollbar-width: thin; }
+.track figure { margin: 0; flex: 0 0 auto; scroll-snap-align: center; }
+.track img { height: 300px; width: auto; max-width: none; border-radius: 4px; border: 6px solid var(--paper); }
+.track figure:first-child img { height: 300px; }
 
-/* menu card */
-.menu { padding: 96px 0; position: relative;
-  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cg fill='none' stroke='%230e3a28' stroke-opacity='.06' stroke-width='1.4'%3E%3Cpath d='M30 120c10-30 40-50 70-55-15 25-40 45-70 55z'/%3E%3Cpath d='M30 120c20-20 45-40 70-55'/%3E%3Cpath d='M118 40c4 14 0 28-12 36-4-14 0-28 12-36z'/%3E%3C/g%3E%3C/svg%3E"); }
-.menu .intro { display: flex; justify-content: space-between; align-items: end; gap: 30px; flex-wrap: wrap; margin-bottom: 30px; }
-.menu .intro p { max-width: 420px; color: var(--mute); margin: 0; }
-.card { background: var(--paper); border-radius: 8px; box-shadow: 0 0 0 1px #e6d8b8, 0 24px 60px rgba(14,58,40,.12); overflow: hidden; }
-.card .kente { height: 10px; }
-.tabs { display: flex; gap: 6px; padding: 18px 22px 0; border-bottom: 1px solid #ebdfc3; flex-wrap: wrap; }
-.tabs button { font: 600 15px/1 var(--body); padding: 14px 18px; border: 0; background: none; color: var(--mute); cursor: pointer; border-bottom: 3px solid transparent; margin-bottom: -1px; }
-.tabs button[aria-selected="true"] { color: var(--green); border-bottom-color: var(--gold); }
-.panel { display: none; padding: 30px clamp(20px, 3.4vw, 42px) 34px; }
-.panel.on { display: block; }
-.feat { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; margin-bottom: 26px; }
-.feat figure { margin: 0; position: relative; border-radius: 6px; overflow: hidden; }
-.feat figure img { width: 100%; aspect-ratio: 4/3; object-fit: cover; }
-.feat figcaption { position: absolute; left: 0; right: 0; bottom: 0; padding: 40px 18px 14px; background: linear-gradient(transparent, rgba(8,30,20,.88)); color: #fff; display: flex; justify-content: space-between; align-items: end; gap: 10px; }
-.feat figcaption b { font-family: var(--disp); font-weight: 400; font-size: 27px; line-height: 1.05; }
-.feat figcaption span { font-weight: 700; color: var(--gold-l); font-size: 18px; }
-.feat figcaption small { display: block; font-size: 13.5px; color: #dfe6da; font-weight: 400; font-family: var(--body); margin-top: 4px; }
-.list { columns: 2; column-gap: 48px; }
-.item { break-inside: avoid; padding: 12px 0; border-bottom: 1px dotted #d6c7a3; }
-.item .row { display: flex; align-items: baseline; gap: 10px; }
-.item .row b { font-family: var(--disp); font-weight: 400; font-size: 21px; color: var(--green); }
-.item .row i { flex: 1; border-bottom: 1.5px dotted #c7b68c; transform: translateY(-5px); }
-.item .row span { font-weight: 700; color: var(--ink); white-space: nowrap; }
-.item p { margin: 3px 0 0; font-size: 14.5px; color: var(--mute); line-height: 1.5; }
-.sub { font-family: var(--script); font-size: 40px; color: var(--gold); margin: 10px 0 0; column-span: all; }
+/* one big quote */
+.big { width: min(900px, 100% - 40px); margin: 70px auto 0; text-align: center; color: #fff; }
+.big blockquote { margin: 0; font-family: var(--disp); font-size: clamp(28px, 3.6vw, 44px); line-height: 1.25; }
+.big blockquote::before { content: "\201C"; display: block; font-size: 90px; line-height: .6; color: var(--gold); }
+.big cite { display: block; margin-top: 16px; font-style: normal; color: var(--gold-l); font-size: 15px; }
+.big .stars { margin-top: 6px; font-size: 14px; color: #cfd9cb; }
 
-/* order for pickup */
-.order { padding: 96px 0; background: #efe5cf; position: relative;
-  background-image: radial-gradient(rgba(14,58,40,.08) 1px, transparent 1.4px); background-size: 14px 14px; }
-.order .wrap { display: grid; grid-template-columns: .9fr 1.1fr; gap: 52px; align-items: start; }
-.order .why { list-style: none; padding: 0; margin: 22px 0 0; }
-.order .why li { padding: 12px 0 12px 34px; position: relative; border-bottom: 1px solid #ddcca5; }
-.order .why li::before { content: ""; position: absolute; left: 4px; top: 21px; width: 14px; height: 8px; border-left: 2.5px solid var(--green); border-bottom: 2.5px solid var(--green); transform: rotate(-45deg); }
-form.ord { background: var(--paper); border-radius: 8px; padding: 26px; box-shadow: 0 0 0 1px #e1d2ae, 0 20px 50px rgba(14,58,40,.12); display: grid; gap: 16px; }
-.pick { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
-.pick label { display: flex; align-items: center; justify-content: space-between; gap: 10px; border: 1px solid #e3d5b3; border-radius: 6px; padding: 10px 12px; font-size: 15px; background: #fff; cursor: pointer; }
-.pick label:has(input:checked) { border-color: var(--green); background: #eef4ec; }
-.pick input { accent-color: var(--green); width: 18px; height: 18px; }
-.pick small { color: var(--mute); font-weight: 600; }
-form.ord .two { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
-form.ord label.f { display: grid; gap: 6px; font-size: 13.5px; font-weight: 600; color: #46534a; }
-form.ord input:not([type=checkbox]), form.ord select, form.ord textarea { width: 100%; font: 400 16px/1.4 var(--body); border: 1px solid #d9c9a2; border-radius: 6px; padding: 12px; background: #fff; color: var(--ink); }
-form.ord .btn { justify-content: center; }
-form.ord .tiny { margin: 0; font-size: 13px; color: var(--mute); }
+/* footer = the visit info */
+.foot { margin-top: 80px; background: #0a2a1d; color: #d6dfd2; position: relative; }
+.foot::before { content: ""; display: block; height: 12px; background: var(--kente); }
+.fwrap { width: min(1100px, 100% - 40px); margin: 0 auto; padding: 50px 0 40px; display: grid; grid-template-columns: 1.1fr 1fr 1fr; gap: 40px; }
+.foot h4 { font: 600 12px/1 var(--body); letter-spacing: .3em; text-transform: uppercase; color: var(--gold); margin: 0 0 14px; }
+.foot .addr { font-family: var(--disp); font-size: 26px; color: #fff; line-height: 1.25; margin: 0 0 14px; }
+.foot a.dir { color: var(--gold-l); font-weight: 600; }
+.foot table { border-collapse: collapse; width: 100%; font-size: 15px; }
+.foot td { padding: 5px 0; border-bottom: 1px solid rgba(255,255,255,.08); }
+.foot td:last-child { text-align: right; }
+.foot tr.today td { color: var(--gold-l); font-weight: 700; }
+.foot .shop { width: 100%; aspect-ratio: 4/3; object-fit: cover; border-radius: 4px; }
+.fbase { text-align: center; padding: 16px; font-size: 13px; color: #9fb09a; border-top: 1px solid rgba(255,255,255,.08); }
 
-/* gallery: one big + four */
-.gal { padding: 90px 0 96px; }
-.gal .grid { display: grid; grid-template-columns: 1.5fr 1fr 1fr; grid-template-rows: 250px 250px; gap: 14px; margin-top: 28px; }
-.gal .grid img { width: 100%; height: 100%; object-fit: cover; border-radius: 6px; }
-.gal .grid img:first-child { grid-row: span 2; }
+/* floating basket */
+.basket { position: fixed; right: 20px; bottom: 20px; z-index: 50; display: flex; align-items: center; gap: 12px; background: var(--gold); color: #1c1608; border: 0; border-radius: 999px; padding: 14px 20px 14px 16px; font: 700 15px/1 var(--body); box-shadow: 0 14px 30px rgba(0,0,0,.35); cursor: pointer; }
+.basket .n { background: var(--green); color: var(--gold-l); border-radius: 999px; min-width: 26px; height: 26px; display: grid; place-items: center; font-size: 13px; }
+.sheet { position: fixed; inset: 0; z-index: 60; background: rgba(5,20,13,.6); display: none; align-items: end; justify-content: center; }
+.sheet.on { display: flex; }
+.panel { background: var(--paper); width: min(520px, 100%); border-radius: 14px 14px 0 0; padding: 24px 22px calc(22px + env(safe-area-inset-bottom, 0px)); max-height: 88vh; overflow: auto; }
+.panel h3 { font-family: var(--disp); font-weight: 400; font-size: 30px; color: var(--green); margin: 0 0 10px; display: flex; justify-content: space-between; }
+.panel h3 button { background: none; border: 0; font-size: 26px; cursor: pointer; color: var(--mute); }
+.panel ul { list-style: none; margin: 0 0 14px; padding: 0; }
+.panel li { display: flex; justify-content: space-between; padding: 8px 0; border-bottom: 1px dotted #d8c9a6; }
+.panel label { display: grid; gap: 5px; font-size: 13.5px; font-weight: 600; margin-top: 10px; }
+.panel input, .panel textarea { font: 400 16px/1.4 var(--body); padding: 11px; border: 1px solid #d9c9a2; border-radius: 6px; background: #fff; width: 100%; }
+.panel .row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.panel .go { margin-top: 16px; width: 100%; background: var(--green); color: var(--gold-l); border: 0; padding: 15px; border-radius: 8px; font: 700 16px/1 var(--body); cursor: pointer; }
+.panel small { display: block; margin-top: 10px; color: var(--mute); font-size: 13px; text-align: center; }
+.empty { color: var(--mute); font-size: 15px; }
 
-/* reviews on the gold slats */
-.rev { padding: 92px 0; color: #fff; position: relative;
-  background: repeating-linear-gradient(90deg, rgba(201,161,74,.16) 0 6px, transparent 6px 26px), linear-gradient(160deg, #0b2f20, #134a34); }
-.rev .head { display: flex; align-items: center; gap: 22px; flex-wrap: wrap; margin-bottom: 34px; }
-.rev .head b { font-family: var(--disp); font-weight: 400; font-size: 96px; line-height: .9; color: var(--gold-l); }
-.rev .head p { margin: 0; max-width: 300px; color: #d8e0d3; }
-.rev h2 { color: #fff; }
-.qs { display: grid; grid-template-columns: 1.3fr 1fr 1fr; gap: 18px; }
-.q { background: rgba(8,30,20,.72); border: 1px solid rgba(201,161,74,.35); border-radius: 8px; padding: 26px; display: flex; flex-direction: column; justify-content: space-between; gap: 16px; backdrop-filter: blur(2px); }
-.q p { margin: 0; font-size: 16.5px; line-height: 1.6; }
-.q:first-child p { font-family: var(--disp); font-size: 26px; line-height: 1.3; }
-.q cite { font-style: normal; color: var(--gold-l); font-size: 14px; font-weight: 600; }
-
-/* visit */
-.visit { padding: 96px 0; position: relative; }
-.visit .wrap { display: grid; grid-template-columns: 1fr 1.1fr; gap: 54px; align-items: center; }
-.visit img { width: 100%; aspect-ratio: 4/5; object-fit: cover; border-radius: 8px 160px 8px 8px; }
-.hours { list-style: none; margin: 20px 0 26px; padding: 0; background: var(--paper); border: 1px solid #e3d5b3; border-radius: 8px; }
-.hours li { display: flex; justify-content: space-between; padding: 12px 18px; border-bottom: 1px dotted #d6c7a3; font-size: 16px; }
-.hours li:last-child { border-bottom: 0; }
-.hours li.today { background: #eef4ec; font-weight: 700; color: var(--green); }
-.hours li.closed span:last-child { color: var(--red); }
-.addr { font-family: var(--disp); font-size: 28px; line-height: 1.25; color: var(--green); margin: 0; }
-.visit .links { display: flex; gap: 12px; flex-wrap: wrap; }
-.foot { background: var(--green); color: #cbd5c6; font-size: 14px; }
-.foot .wrap { display: flex; justify-content: space-between; gap: 14px; flex-wrap: wrap; padding: 24px 0; }
-.foot .scr { font-size: 30px; color: var(--gold-l); }
-.mbar { display: none; }
-
-@media (max-width: 960px) {
-  .hero .wrap, .order .wrap, .visit .wrap { grid-template-columns: 1fr; gap: 36px; }
-  .sat .wrap { grid-template-columns: 1fr; }
-  .sat .pic { min-height: 240px; clip-path: none; margin: 0 -20px; }
-  .sat .in { padding: 36px 0 44px; }
-  .qs { grid-template-columns: 1fr; }
-  .gal .grid { grid-template-columns: 1fr 1fr; grid-template-rows: 260px 170px 170px; }
-  .gal .grid img:first-child { grid-column: span 2; grid-row: auto; }
-}
 @media (max-width: 760px) {
   body { font-size: 16px; }
-  .nav { display: none; position: absolute; left: 0; right: 0; top: 74px; flex-direction: column; align-items: stretch; gap: 0; background: var(--green); padding: 6px 20px 20px; border-top: 1px solid rgba(201,161,74,.35); }
-  .nav.on { display: flex; }
-  .nav a { padding: 14px 0; border-bottom: 1px solid rgba(255,255,255,.1); font-size: 17px; }
-  .nav .btn { margin-top: 14px; justify-content: center; }
-  .burger { display: block; }
-  .logo .scr { font-size: 30px; }
-  .hero { padding: 36px 0 56px; }
-  .hero::after { display: none; }
-  .shop { order: -1; }
-  .shop .new { left: 10px; bottom: 14px; padding: 12px 14px; }
-  .feat { grid-template-columns: 1fr; }
-  .list { columns: 1; }
-  .pick { grid-template-columns: 1fr; }
-  form.ord .two { grid-template-columns: 1fr; }
-  form.ord { padding: 18px; }
-  .menu, .order, .rev, .visit, .gal { padding: 64px 0; }
-  .visit img { aspect-ratio: 4/3; }
-  .mbar { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; position: fixed; left: 0; right: 0; bottom: 0; z-index: 40; padding: 10px 14px calc(10px + env(safe-area-inset-bottom, 0px)); background: var(--green); border-top: 2px solid var(--gold); }
-  .mbar a { text-align: center; padding: 13px 8px; border-radius: 6px; font-weight: 600; font-size: 15px; text-decoration: none; color: var(--cream); border: 1px solid rgba(231,205,136,.5); }
-  .mbar a:first-child { background: var(--gold); color: #1c1608; border: 0; }
+  .cols { columns: 1; }
+  .special { grid-template-columns: 1fr; transform: none; }
+  .special img { width: 100%; height: 180px; }
+  .track img, .track figure:first-child img { height: 220px; }
+  .fwrap { grid-template-columns: 1fr; gap: 30px; }
+  .basket { left: 14px; right: 14px; justify-content: center; bottom: calc(14px + env(safe-area-inset-bottom, 0px)); }
+  .fbase { padding-bottom: 90px; }
 }
 </style>
 <style>body{margin:0}</style>
 </head>
 <body>
-<header class="top"><div class="wrap">
-  <a class="logo" href="#"><span class="scr">Imelda's Kitchen Papabi</span><small>The African Table</small></a>
-  <nav class="nav" id="nav">
-    <a href="#menu">Menu</a><a href="#order">Order for pickup</a><a href="#reviews">Reviews</a><a href="#visit">Visit</a>
-    <a class="btn btn-gold" href="https://wa.me/447368168732?text=Hello%20Imelda's%20Kitchen!" target="_blank" rel="noopener">WhatsApp</a>
-  </nav>
-  <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false">&#9776;</button>
-</div></header>
 
-<section class="hero"><div class="wrap">
-  <div>
-    <span class="scr">The African Table</span>
-    <h1>Ghanaian food, made fresh on Stockwell Road</h1>
-    <p class="lead">Jollof, Gob3, Two Zaafi, suya and kelewele, cooked from scratch at 156 Stockwell Road. Eat in, or order on WhatsApp and pick it up.</p>
-    <div class="cta">
-      <a class="btn btn-green" href="#order">Order for pickup</a>
-      <a class="btn btn-ghost" href="#menu">See the menu</a>
-    </div>
-    <div class="status" id="status"><i></i><span>Open Tuesday to Sunday</span></div>
-  </div>
-  <div class="shop">
-    <img src="img/shopfront.webp" alt="The green and gold shopfront of Imelda's Kitchen Papabi at 156 Stockwell Road">
-    <div class="new"><span class="scr">Now open</span><p>Our doors on Stockwell Road opened this autumn. Come and say hello.</p></div>
-  </div>
-</div></section>
+<header class="sign">
+  <span class="scr">Imelda's Kitchen Papabi</span>
+  <small>The African Table · Stockwell Road</small>
+  <p>Ghanaian food cooked from scratch at 156 Stockwell Road. Tap + on anything you fancy and send it to us for pickup.</p>
+  <span class="open" id="status">Open Tuesday to Sunday</span>
+</header>
 
-<div class="kente" aria-hidden="true"></div>
+<main class="card" id="menu">
+  <div class="inner">
+    <div class="chead"><span class="scr">Our Menu</span><p>Good food brings people together</p></div>
 
-<section class="sat"><div class="wrap">
-  <div class="pic" role="img" aria-label="Fufu with goat light soup"></div>
-  <div class="in">
-    <span class="scr">Saturday Special</span>
-    <h2>Fufu with Goat Light Soup</h2>
-    <p>Our Saturday special. Send us a message to check it's still on before you come.</p>
-    <a class="btn btn-gold" style="align-self:flex-start" href="https://wa.me/447368168732?text=Hello!%20Is%20the%20fufu%20with%20goat%20light%20soup%20on%20this%20Saturday%3F" target="_blank" rel="noopener">Ask about Saturday</a>
-  </div>
-</div></section>
-
-<section class="menu" id="menu"><div class="wrap">
-  <div class="intro">
-    <div><p class="eyebrow">Our menu</p><h2>Good food brings people together</h2></div>
-    <p>Freshly prepared with love. Mains come with fried plantain or the sides listed, and you can add drinks from the IKP specials.</p>
-  </div>
-  <div class="card">
-    <div class="kente" aria-hidden="true"></div>
-    <div class="tabs" role="tablist">
-      <button role="tab" aria-selected="true" data-p="p-mains">Mains</button>
-      <button role="tab" aria-selected="false" data-p="p-start">Starters</button>
-      <button role="tab" aria-selected="false" data-p="p-drinks">Drinks</button>
-    </div>
-    <div class="panel on" id="p-mains">
-      <div class="feat">
-        <figure><img src="img/jollof.webp" alt="Ghana jollof with jerk chicken, fried plantain and salad"><figcaption><b>Jollof<small>With jerk chicken or fish, plantain and veg</small></b><span>£13</span></figcaption></figure>
-        <figure><img src="img/rice.webp" alt="White rice with chicken, fried plantain and salad"><figcaption><b>Plain Rice<small>With chicken or curry goat, plantain and veg</small></b><span>£13</span></figcaption></figure>
-      </div>
-      <div class="list">
-        <div class="item"><div class="row"><b>Ghana Zongo Rice</b><i></i><span>£14</span></div><p>White rice, boiled eggs, beans, spaghetti and zongo stew, served with extras.</p></div>
-        <div class="item"><div class="row"><b>Two Zaafi</b><i></i><span>£15</span></div><p>A favourite from the Northern Region, with okra soup, dawadawa soup and stew.</p></div>
-        <div class="item"><div class="row"><b>Gob3</b><i></i><span>£13</span></div><p>Black-eyed beans cooked with onions, pepper and red oil, with fried plantain.</p></div>
-        <div class="item"><div class="row"><b>Eba with Egusi Stew</b><i></i><span>£15</span></div><p>Eba with a rich egusi stew.</p></div>
+    <div class="sec"><h2>Mains</h2>
+      <div class="cols">
+        <div class="it has"><b>Jollof</b><span class="pr">£13</span><button class="add" data-n="Jollof" data-p="13" aria-label="Add Jollof">+</button><p>Ghana jollof with Jamaican jerk chicken or fish, fried plantain and steamed vegetables.</p></div>
+        <div class="it has"><b>Plain Rice</b><span class="pr">£13</span><button class="add" data-n="Plain Rice" data-p="13" aria-label="Add Plain Rice">+</button><p>White rice with chicken or curry goat, fried plantain and steamed vegetables.</p></div>
+        <div class="it has"><b>Ghana Zongo Rice</b><span class="pr">£14</span><button class="add" data-n="Ghana Zongo Rice" data-p="14" aria-label="Add Ghana Zongo Rice">+</button><p>White rice, boiled eggs, beans, spaghetti and zongo stew.</p></div>
+        <div class="it has"><b>Two Zaafi</b><span class="pr">£15</span><button class="add" data-n="Two Zaafi" data-p="15" aria-label="Add Two Zaafi">+</button><p>From the Northern Region, with okra soup, dawadawa soup and stew.</p></div>
+        <div class="it has"><b>Gob3</b><span class="pr">£13</span><button class="add" data-n="Gob3" data-p="13" aria-label="Add Gob3">+</button><p>Black-eyed beans with onions, pepper and red oil, and fried plantain.</p></div>
+        <div class="it has"><b>Eba with Egusi Stew</b><span class="pr">£15</span><button class="add" data-n="Eba with Egusi Stew" data-p="15" aria-label="Add Eba with Egusi Stew">+</button><p>Eba with a rich egusi stew.</p></div>
       </div>
     </div>
-    <div class="panel" id="p-start">
-      <div class="list">
-        <div class="item"><div class="row"><b>Suya (beef)</b><i></i><span>£5 / £10</span></div></div>
-        <div class="item"><div class="row"><b>Akofem, half or full</b><i></i><span>£12 / £24</span></div></div>
-        <div class="item"><div class="row"><b>Turkey tail (chofi)</b><i></i><span>£5 / £10</span></div></div>
-        <div class="item"><div class="row"><b>Kelewele with peanut</b><i></i><span>£6</span></div></div>
-        <div class="item"><div class="row"><b>Ghana khebab</b><i></i><span>£10</span></div></div>
-        <div class="item"><div class="row"><b>Gizzard</b><i></i><span>£6</span></div></div>
-        <div class="item"><div class="row"><b>Chicken wings</b><i></i><span>£5</span></div></div>
-        <div class="item"><div class="row"><b>Spring rolls</b><i></i><span>£5</span></div></div>
-        <div class="item"><div class="row"><b>Ghana salad</b><i></i><span>£4</span></div></div>
+
+    <div class="special">
+      <img src="img/saturday-dish.webp" alt="Fufu with goat light soup">
+      <div><span class="scr">Saturdays only</span><h3>Fufu with Goat Light Soup</h3><p>Our Saturday special. Add it to your basket on a Saturday, or message us to check it's on.</p>
+        <button class="add" data-n="Fufu with Goat Light Soup (Saturday special)" data-p="0" style="margin-top:10px;width:auto;padding:0 16px;border-radius:999px;height:36px;font-size:14px">+ Add</button></div>
+    </div>
+
+    <div class="sec"><h2>Starters</h2>
+      <div class="cols">
+        <div class="it has"><b>Suya (beef)</b><span class="pr">£5 / £10</span><button class="add" data-n="Suya" data-p="5" aria-label="Add Suya">+</button></div>
+        <div class="it has"><b>Kelewele with peanut</b><span class="pr">£6</span><button class="add" data-n="Kelewele with peanut" data-p="6" aria-label="Add Kelewele">+</button></div>
+        <div class="it has"><b>Akofem, half / full</b><span class="pr">£12 / £24</span><button class="add" data-n="Akofem (half)" data-p="12" aria-label="Add Akofem">+</button></div>
+        <div class="it has"><b>Turkey tail (chofi)</b><span class="pr">£5 / £10</span><button class="add" data-n="Turkey tail (chofi)" data-p="5" aria-label="Add Turkey tail">+</button></div>
+        <div class="it has"><b>Ghana khebab</b><span class="pr">£10</span><button class="add" data-n="Ghana khebab" data-p="10" aria-label="Add Ghana khebab">+</button></div>
+        <div class="it has"><b>Gizzard</b><span class="pr">£6</span><button class="add" data-n="Gizzard" data-p="6" aria-label="Add Gizzard">+</button></div>
+        <div class="it has"><b>Chicken wings</b><span class="pr">£5</span><button class="add" data-n="Chicken wings" data-p="5" aria-label="Add Chicken wings">+</button></div>
+        <div class="it has"><b>Spring rolls</b><span class="pr">£5</span><button class="add" data-n="Spring rolls" data-p="5" aria-label="Add Spring rolls">+</button></div>
+        <div class="it has"><b>Ghana salad</b><span class="pr">£4</span><button class="add" data-n="Ghana salad" data-p="4" aria-label="Add Ghana salad">+</button></div>
       </div>
     </div>
-    <div class="panel" id="p-drinks">
-      <div class="list">
-        <p class="sub">IKP's local drinks</p>
-        <div class="item"><div class="row"><b>Sobolo</b><i></i><span>£2</span></div></div>
-        <div class="item"><div class="row"><b>Brukina</b><i></i><span>£3</span></div></div>
-        <div class="item"><div class="row"><b>Ice kenkey</b><i></i><span>£3</span></div></div>
-        <div class="item"><div class="row"><b>Ginger drink</b><i></i><span>£2.50</span></div></div>
-        <div class="item"><div class="row"><b>Millet drink</b><i></i><span>£2.50</span></div></div>
-        <div class="item"><div class="row"><b>Asana</b><i></i><span>£2.50</span></div></div>
-        <p class="sub">Mocktails</p>
-        <div class="item"><div class="row"><b>Virgin Pina Colada</b><i></i><span>£8</span></div><p>Pineapple juice, coconut cream, milk and ice.</p></div>
-        <div class="item"><div class="row"><b>Virgin Mojito</b><i></i><span>£8</span></div><p>Mint, lime and soda.</p></div>
-        <div class="item"><div class="row"><b>Pomegranate Spritzer</b><i></i><span>£8</span></div><p>Pomegranate and orange juice with sparkling water.</p></div>
-        <p class="sub">Hot drinks</p>
-        <div class="item"><div class="row"><b>English tea or green tea</b><i></i><span>£2</span></div></div>
-        <div class="item"><div class="row"><b>Coffee, cappuccino, latte, espresso</b><i></i><span>£3.50</span></div></div>
-        <div class="item"><div class="row"><b>Hot chocolate</b><i></i><span>£3.50</span></div></div>
+
+    <div class="sec"><h2>IKP's local drinks</h2>
+      <div class="cols">
+        <div class="it has"><b>Sobolo</b><span class="pr">£2</span><button class="add" data-n="Sobolo" data-p="2" aria-label="Add Sobolo">+</button></div>
+        <div class="it has"><b>Brukina</b><span class="pr">£3</span><button class="add" data-n="Brukina" data-p="3" aria-label="Add Brukina">+</button></div>
+        <div class="it has"><b>Ice kenkey</b><span class="pr">£3</span><button class="add" data-n="Ice kenkey" data-p="3" aria-label="Add Ice kenkey">+</button></div>
+        <div class="it has"><b>Ginger drink</b><span class="pr">£2.50</span><button class="add" data-n="Ginger drink" data-p="2.5" aria-label="Add Ginger drink">+</button></div>
+        <div class="it has"><b>Millet drink</b><span class="pr">£2.50</span><button class="add" data-n="Millet drink" data-p="2.5" aria-label="Add Millet drink">+</button></div>
+        <div class="it has"><b>Asana</b><span class="pr">£2.50</span><button class="add" data-n="Asana" data-p="2.5" aria-label="Add Asana">+</button></div>
       </div>
+      <p style="font-size:14px;color:var(--mute);margin:14px 0 0">Also mocktails (£8): Virgin Pina Colada, Virgin Mojito, Pomegranate Spritzer. Tea from £2, coffee £3.50.</p>
     </div>
+    <p class="cnote">Freshly prepared with love</p>
   </div>
-</div></section>
+</main>
 
-<section class="order" id="order"><div class="wrap">
-  <div>
-    <p class="eyebrow">Order for pickup</p>
-    <h2>Tick your food, we'll have it ready</h2>
-    <p>Choose what you want and a pickup time. Your order opens in WhatsApp so we can confirm it with you.</p>
-    <ul class="why">
-      <li>No app to download and no delivery fees</li>
-      <li>Pay when you collect at 156 Stockwell Road</li>
-      <li>Ask for extra pepper, sides or a drink in the note</li>
-    </ul>
+<section class="roll" aria-label="Photos of our food">
+  <h2>From Imelda's kitchen</h2>
+  <div class="track">
+    <figure><img src="img/jollof.webp" alt="Jollof with jerk chicken and plantain"></figure>
+    <figure><img src="img/plate-fish.webp" alt="Whole fish in pepper sauce"></figure>
+    <figure><img src="img/plate-beans.webp" alt="Beans with plantain and egg"></figure>
+    <figure><img src="img/rice.webp" alt="Rice with chicken and plantain"></figure>
+    <figure><img src="img/plate-ampesi.webp" alt="Yam and plantain with kontomire stew"></figure>
+    <figure><img src="img/wings.webp" alt="Spiced chicken wings"></figure>
+    <figure><img src="img/interior2.webp" alt="Inside the restaurant"></figure>
   </div>
-  <form class="ord" id="ord">
-    <div class="pick" id="pick">
-      <label><span>Jollof</span><small>£13</small><input type="checkbox" value="Jollof"></label>
-      <label><span>Plain Rice</span><small>£13</small><input type="checkbox" value="Plain Rice"></label>
-      <label><span>Ghana Zongo Rice</span><small>£14</small><input type="checkbox" value="Ghana Zongo Rice"></label>
-      <label><span>Two Zaafi</span><small>£15</small><input type="checkbox" value="Two Zaafi"></label>
-      <label><span>Gob3</span><small>£13</small><input type="checkbox" value="Gob3"></label>
-      <label><span>Eba with Egusi</span><small>£15</small><input type="checkbox" value="Eba with Egusi Stew"></label>
-      <label><span>Kelewele</span><small>£6</small><input type="checkbox" value="Kelewele with peanut"></label>
-      <label><span>Suya</span><small>£5+</small><input type="checkbox" value="Suya"></label>
-      <label><span>Sobolo</span><small>£2</small><input type="checkbox" value="Sobolo"></label>
-      <label><span>Brukina</span><small>£3</small><input type="checkbox" value="Brukina"></label>
-    </div>
-    <div class="two">
-      <label class="f">Jollof or rice with<select id="meat"><option>Chicken</option><option>Fish</option><option>Curry goat (plain rice)</option></select></label>
-      <label class="f">Pickup time<input id="tm" type="time" value="18:30"></label>
-    </div>
-    <div class="two">
-      <label class="f">Your name<input id="nm" required autocomplete="name"></label>
-      <label class="f">How many people<input id="ppl" type="number" min="1" value="1"></label>
-    </div>
-    <label class="f">Note<textarea id="nt" rows="2" placeholder="Extra pepper, no onions, add a drink..."></textarea></label>
-    <button class="btn btn-green" type="submit"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2.1 1-2.4c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.3 0 .5l-.4.6-.3.4c-.1.1-.3.3-.1.6.2.3.7 1.2 1.6 2 1.1 1 2 1.3 2.3 1.4.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.7-.1l1.9.9c.3.1.5.2.5.3.1.1.1.6-.1 1.3z"/></svg>Send my order on WhatsApp</button>
-    <p class="tiny">Nothing is sent until you press send in WhatsApp. We're closed on Mondays.</p>
-  </form>
-</div></section>
+</section>
 
-<section class="gal"><div class="wrap">
-  <p class="eyebrow">From Imelda's kitchen</p><h2>Where every bite feels like home</h2>
-  <div class="grid">
-    <img src="img/plate-fish.webp" alt="Whole fish in pepper sauce with a side and salad">
-    <img src="img/plate-beans.webp" alt="Beans with plantain, egg and spaghetti">
-    <img src="img/plate-yam.webp" alt="Grilled meat with peppers, yam and dips">
-    <img src="img/plate-ampesi.webp" alt="Boiled yam and plantain with kontomire stew, egg and avocado">
-    <img src="img/wings.webp" alt="Spiced chicken wings">
+<section class="big">
+  <blockquote>10/10 Food, it was delicious, i genuinely felt like i was in Ghana when i ate her food will definitely be coming back soon</blockquote>
+  <cite>J.asm6 Legend, Google review</cite>
+  <div class="stars">5.0 on Google from all 32 reviews so far</div>
+</section>
+
+<footer class="foot">
+  <div class="fwrap">
+    <div><h4>Find us</h4><p class="addr">156 Stockwell Road<br>London SW9 9TQ</p>
+      <a class="dir" href="https://www.google.com/maps/search/?api=1&amp;query=Imelda's%20Kitchen%20Papabi%2C%20156%20Stockwell%20Rd%2C%20London%20SW9%209TQ" target="_blank" rel="noopener">Get directions</a> &nbsp;·&nbsp; <a class="dir" href="https://wa.me/447368168732" target="_blank" rel="noopener">WhatsApp 07368 168732</a></div>
+    <div><h4>Opening hours</h4>
+      <table id="hours">
+        <tr data-d="1"><td>Monday</td><td>Closed</td></tr><tr data-d="2"><td>Tuesday</td><td>12 to 10:30pm</td></tr><tr data-d="3"><td>Wednesday</td><td>12 to 10:30pm</td></tr>
+        <tr data-d="4"><td>Thursday</td><td>12 to 10:30pm</td></tr><tr data-d="5"><td>Friday</td><td>12 to 10:30pm</td></tr><tr data-d="6"><td>Saturday</td><td>12 to 10:30pm</td></tr><tr data-d="0"><td>Sunday</td><td>1 to 10:30pm</td></tr>
+      </table></div>
+    <div><img class="shop" src="img/shopfront.webp" alt="Imelda's Kitchen Papabi shopfront on Stockwell Road"></div>
   </div>
-</div></section>
+  <div class="fbase">© Imeldas Kitchen Papabi Ltd · Good food · Great vibes · See you soon</div>
+</footer>
 
-<section class="rev" id="reviews"><div class="wrap">
-  <div class="head"><b>5.0</b><p>From every one of our 32 Google reviews so far.</p></div>
-  <div class="qs">
-    <div class="q"><p>"10/10 Food, it was delicious, i genuinely felt like i was in Ghana when i ate her food will definitely be coming back soon"</p><cite>J.asm6 Legend, Google review</cite></div>
-    <div class="q"><p>"The food was delicious and authentic, everything self-made and the portions were huge"</p><cite>Sarah Nasreen, Google review</cite></div>
-    <div class="q"><p>"Amazing place to eat, service was good and really affordable"</p><cite>Delali Awuku, Google review</cite></div>
-  </div>
-</div></section>
-
-<section class="visit" id="visit"><div class="wrap">
-  <img src="img/interior.webp" alt="Inside the restaurant: gold slatted walls and green chairs">
-  <div>
-    <p class="eyebrow">Visit us</p>
-    <h2>Good food, great vibes, see you soon</h2>
-    <p class="addr">156 Stockwell Road<br>London SW9 9TQ</p>
-    <ul class="hours" id="hours">
-      <li data-d="1" class="closed"><span>Monday</span><span>Closed</span></li>
-      <li data-d="2"><span>Tuesday</span><span>12pm to 10:30pm</span></li>
-      <li data-d="3"><span>Wednesday</span><span>12pm to 10:30pm</span></li>
-      <li data-d="4"><span>Thursday</span><span>12pm to 10:30pm</span></li>
-      <li data-d="5"><span>Friday</span><span>12pm to 10:30pm</span></li>
-      <li data-d="6"><span>Saturday</span><span>12pm to 10:30pm</span></li>
-      <li data-d="0"><span>Sunday</span><span>1pm to 10:30pm</span></li>
-    </ul>
-    <div class="links">
-      <a class="btn btn-green" href="https://www.google.com/maps/search/?api=1&amp;query=Imelda's%20Kitchen%20Papabi%2C%20156%20Stockwell%20Rd%2C%20London%20SW9%209TQ" target="_blank" rel="noopener">Get directions</a>
-      <a class="btn btn-ghost" href="https://wa.me/447368168732" target="_blank" rel="noopener">07368 168732</a>
-    </div>
-  </div>
-</div></section>
-
-<div class="kente" aria-hidden="true"></div>
-<footer class="foot"><div class="wrap"><span class="scr">Imelda's Kitchen Papabi</span><span>© Imeldas Kitchen Papabi Ltd · 156 Stockwell Road, London SW9 9TQ</span></div></footer>
-
-<div class="mbar"><a href="#order">Order for pickup</a><a href="https://www.google.com/maps/search/?api=1&amp;query=Imelda's%20Kitchen%20Papabi%2C%20156%20Stockwell%20Rd%2C%20London%20SW9%209TQ" target="_blank" rel="noopener">Directions</a></div>
+<button class="basket" id="bk"><span class="n" id="cnt">0</span><span id="bkt">Your pickup order</span></button>
+<div class="sheet" id="sheet"><div class="panel">
+  <h3>Pickup order <button id="x" aria-label="Close">&times;</button></h3>
+  <ul id="list"></ul>
+  <div class="row"><label>Your name<input id="nm" autocomplete="name"></label><label>Pickup time<input id="tm" type="time" value="18:30"></label></div>
+  <label>Note<textarea id="nt" rows="2" placeholder="Chicken or fish with the jollof? Extra pepper?"></textarea></label>
+  <button class="go" id="go">Send order on WhatsApp</button>
+  <small>Opens WhatsApp with your order. Pay when you collect. Closed Mondays.</small>
+</div></div>
 
 <script>
-const nav = document.getElementById('nav'), bg = document.getElementById('burger');
-bg.addEventListener('click', () => { const on = nav.classList.toggle('on'); bg.setAttribute('aria-expanded', on); bg.innerHTML = on ? '&#10005;' : '&#9776;'; });
-nav.querySelectorAll('a').forEach(a => a.addEventListener('click', () => { nav.classList.remove('on'); bg.innerHTML = '&#9776;'; }));
-document.querySelectorAll('.tabs button').forEach(b => b.addEventListener('click', () => {
-  document.querySelectorAll('.tabs button').forEach(x => x.setAttribute('aria-selected', x === b));
-  document.querySelectorAll('.panel').forEach(p => p.classList.toggle('on', p.id === b.dataset.p));
-}));
+const cart = {};
+const render = () => {
+  const keys = Object.keys(cart), n = keys.reduce((a, k) => a + cart[k].q, 0);
+  document.getElementById('cnt').textContent = n;
+  const tot = keys.reduce((a, k) => a + cart[k].q * cart[k].p, 0);
+  document.getElementById('bkt').textContent = n ? `View order · £${tot.toFixed(2).replace('.00', '')}` : 'Your pickup order';
+  document.getElementById('list').innerHTML = keys.length ? keys.map(k => `<li><span>${cart[k].q} × ${k}</span><span>${cart[k].p ? '£' + (cart[k].q * cart[k].p).toFixed(2).replace('.00', '') : 'ask'}</span></li>`).join('') : '<li class="empty">Nothing yet. Tap + on the menu.</li>';
+  document.querySelectorAll('.add').forEach(b => { const c = cart[b.dataset.n]; b.classList.toggle('on', !!c); if (b.textContent.trim() !== '+ Add') b.innerHTML = c ? `<span class="q">${c.q}</span>` : '+'; });
+};
+document.querySelectorAll('.add').forEach(b => b.addEventListener('click', () => { const k = b.dataset.n; cart[k] = cart[k] || { q: 0, p: +b.dataset.p }; cart[k].q++; render(); }));
+const sh = document.getElementById('sheet');
+document.getElementById('bk').addEventListener('click', () => sh.classList.add('on'));
+document.getElementById('x').addEventListener('click', () => sh.classList.remove('on'));
+sh.addEventListener('click', e => { if (e.target === sh) sh.classList.remove('on'); });
+document.getElementById('go').addEventListener('click', () => {
+  const v = id => document.getElementById(id).value.trim();
+  const lines = Object.keys(cart).map(k => `- ${cart[k].q} x ${k}`);
+  const t = `Hello Imelda's Kitchen! Pickup order:\n${lines.join('\n') || '- (please help me choose)'}\nName: ${v('nm')}\nPickup: ${v('tm')}\n${v('nt')}`;
+  window.open('https://wa.me/447368168732?text=' + encodeURIComponent(t.trim()), '_blank');
+});
+render();
 (function () {
   try {
     const p = new Intl.DateTimeFormat('en-GB', { timeZone: 'Europe/London', weekday: 'short', hour: 'numeric', minute: 'numeric', hour12: false }).formatToParts(new Date());
     const g = t => (p.find(x => x.type === t) || {}).value;
     const d = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'].indexOf(g('weekday')), h = +g('hour') + (+g('minute')) / 60;
     const start = d === 0 ? 13 : 12, open = d !== 1 && h >= start && h < 22.5;
-    const el = document.getElementById('status'); el.classList.toggle('open', open);
-    el.querySelector('span').textContent = open ? 'Open now until 10:30pm' : (d === 1 ? 'Closed on Mondays. Open Tuesday from 12pm' : (h < start ? `Opens today at ${start === 13 ? '1pm' : '12pm'}` : 'Closed now. Open again tomorrow'));
-    const li = document.querySelector(`#hours li[data-d="${d}"]`); li && li.classList.add('today');
+    document.getElementById('status').textContent = open ? 'Open now · until 10:30pm' : (d === 1 ? 'Closed on Mondays · back Tuesday 12pm' : (h < start ? `Opens today at ${start === 13 ? '1pm' : '12pm'}` : 'Closed now · open again tomorrow'));
+    const tr = document.querySelector(`#hours tr[data-d="${d}"]`); tr && tr.classList.add('today');
   } catch (e) {}
 })();
-document.getElementById('ord').addEventListener('submit', e => {
-  e.preventDefault();
-  const v = id => document.getElementById(id).value.trim();
-  const items = [...document.querySelectorAll('#pick input:checked')].map(i => '- ' + i.value);
-  const t = `Hello Imelda's Kitchen! I'd like to order for pickup.\n${items.length ? items.join('\n') : '- (I need help choosing)'}\nWith: ${v('meat')}\nFor: ${v('ppl')} person(s)\nPickup time: ${v('tm')}\nName: ${v('nm')}\n${v('nt')}`;
-  window.open('https://wa.me/447368168732?text=' + encodeURIComponent(t.trim()), '_blank');
-});
 </script>
 
 <!-- jb-credit -->
