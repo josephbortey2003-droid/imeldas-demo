@@ -102,6 +102,11 @@ img { display: block; max-width: 100%; }
 .panel .row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
 .panel .go { margin-top: 16px; width: 100%; background: var(--green); color: var(--gold-l); border: 0; padding: 15px; border-radius: 8px; font: 700 16px/1 var(--body); cursor: pointer; }
 .panel small { display: block; margin-top: 10px; color: var(--mute); font-size: 13px; text-align: center; }
+#list li { display: grid; grid-template-columns: 1fr auto 54px; gap: 10px; align-items: center; }
+#list .st { display: inline-flex; align-items: center; gap: 10px; }
+#list .st button { width: 40px; height: 40px; border-radius: 50%; border: 1.5px solid var(--green); background: #fff; color: var(--green); font: 600 20px/1 var(--body); cursor: pointer; }
+#list .lp { text-align: right; font-weight: 700; }
+#list li.empty { display: block; }
 .empty { color: var(--mute); font-size: 15px; }
 
 @media (max-width: 760px) {
@@ -149,10 +154,13 @@ img { display: block; max-width: 100%; }
 
     <div class="sec"><h2>Starters</h2>
       <div class="cols">
-        <div class="it has"><b>Suya (beef)</b><span class="pr">£5 / £10</span><button class="add" data-n="Suya" data-p="5" aria-label="Add Suya">+</button></div>
+        <div class="it has"><b>Suya (beef), £5 portion</b><span class="pr">£5</span><button class="add" data-n="Suya (£5 portion)" data-p="5" aria-label="Add Suya (£5 portion)">+</button></div>
+        <div class="it has"><b>Suya (beef), £10 portion</b><span class="pr">£10</span><button class="add" data-n="Suya (£10 portion)" data-p="10" aria-label="Add Suya (£10 portion)">+</button></div>
         <div class="it has"><b>Kelewele with peanut</b><span class="pr">£6</span><button class="add" data-n="Kelewele with peanut" data-p="6" aria-label="Add Kelewele">+</button></div>
-        <div class="it has"><b>Akofem, half / full</b><span class="pr">£12 / £24</span><button class="add" data-n="Akofem (half)" data-p="12" aria-label="Add Akofem">+</button></div>
-        <div class="it has"><b>Turkey tail (chofi)</b><span class="pr">£5 / £10</span><button class="add" data-n="Turkey tail (chofi)" data-p="5" aria-label="Add Turkey tail">+</button></div>
+        <div class="it has"><b>Akofem, half</b><span class="pr">£12</span><button class="add" data-n="Akofem (half)" data-p="12" aria-label="Add Akofem (half)">+</button></div>
+        <div class="it has"><b>Akofem, full</b><span class="pr">£24</span><button class="add" data-n="Akofem (full)" data-p="24" aria-label="Add Akofem (full)">+</button></div>
+        <div class="it has"><b>Chofi (turkey tail), £5 portion</b><span class="pr">£5</span><button class="add" data-n="Chofi (£5 portion)" data-p="5" aria-label="Add Chofi (£5 portion)">+</button></div>
+        <div class="it has"><b>Chofi (turkey tail), £10 portion</b><span class="pr">£10</span><button class="add" data-n="Chofi (£10 portion)" data-p="10" aria-label="Add Chofi (£10 portion)">+</button></div>
         <div class="it has"><b>Ghana khebab</b><span class="pr">£10</span><button class="add" data-n="Ghana khebab" data-p="10" aria-label="Add Ghana khebab">+</button></div>
         <div class="it has"><b>Gizzard</b><span class="pr">£6</span><button class="add" data-n="Gizzard" data-p="6" aria-label="Add Gizzard">+</button></div>
         <div class="it has"><b>Chicken wings</b><span class="pr">£5</span><button class="add" data-n="Chicken wings" data-p="5" aria-label="Add Chicken wings">+</button></div>
@@ -216,7 +224,7 @@ img { display: block; max-width: 100%; }
   <div class="row"><label>Your name<input id="nm" autocomplete="name"></label><label>Pickup time<input id="tm" type="time" value="18:30"></label></div>
   <label>Note<textarea id="nt" rows="2" placeholder="Chicken or fish with the jollof? Extra pepper?"></textarea></label>
   <button class="go" id="go">Send order on WhatsApp</button>
-  <small>Opens WhatsApp with your order. Pay when you collect. Closed Mondays.</small>
+  <small>Opens WhatsApp with your order so we can confirm it. Closed Mondays.</small>
 </div></div>
 
 <script>
@@ -226,10 +234,11 @@ const render = () => {
   document.getElementById('cnt').textContent = n;
   const tot = keys.reduce((a, k) => a + cart[k].q * cart[k].p, 0);
   document.getElementById('bkt').textContent = n ? `View order · £${tot.toFixed(2).replace('.00', '')}` : 'Your pickup order';
-  document.getElementById('list').innerHTML = keys.length ? keys.map(k => `<li><span>${cart[k].q} × ${k}</span><span>${cart[k].p ? '£' + (cart[k].q * cart[k].p).toFixed(2).replace('.00', '') : 'ask'}</span></li>`).join('') : '<li class="empty">Nothing yet. Tap + on the menu.</li>';
-  document.querySelectorAll('.add').forEach(b => { const c = cart[b.dataset.n]; b.classList.toggle('on', !!c); if (b.textContent.trim() !== '+ Add') b.innerHTML = c ? `<span class="q">${c.q}</span>` : '+'; });
+  document.getElementById('list').innerHTML = keys.length ? keys.map(k => `<li><span class="nm">${k}</span><span class="st"><button type="button" data-d="-1" data-k="${k}" aria-label="Remove one ${k}">−</button><b>${cart[k].q}</b><button type="button" data-d="1" data-k="${k}" aria-label="Add one ${k}">+</button></span><span class="lp">${cart[k].p ? '£' + (cart[k].q * cart[k].p).toFixed(2).replace('.00', '') : 'ask'}</span></li>`).join('') : '<li class="empty">Nothing yet. Tap + on the menu.</li>';
+  document.querySelectorAll('.add').forEach(b => { const c = cart[b.dataset.n]; b.classList.toggle('on', !!c); if (b.dataset.n.startsWith('Fufu')) b.textContent = c ? `${c.q} added` : '+ Add'; else b.innerHTML = c ? `<span class="q">${c.q}</span>` : '+'; });
 };
 document.querySelectorAll('.add').forEach(b => b.addEventListener('click', () => { const k = b.dataset.n; cart[k] = cart[k] || { q: 0, p: +b.dataset.p }; cart[k].q++; render(); }));
+document.getElementById('list').addEventListener('click', e => { const b = e.target.closest('[data-k]'); if (!b) return; const k = b.dataset.k; cart[k].q += +b.dataset.d; if (cart[k].q <= 0) delete cart[k]; render(); });
 const sh = document.getElementById('sheet');
 document.getElementById('bk').addEventListener('click', () => sh.classList.add('on'));
 document.getElementById('x').addEventListener('click', () => sh.classList.remove('on'));
